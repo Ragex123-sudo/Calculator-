@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        #calculator {
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 320px;
+            padding: 20px;
+        }
+        
+        #display {
+            width: 100%;
+            height: 80px;
+            font-size: 32px;
+            text-align: right;
+            padding: 15px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: #f5f5f5;
+            font-weight: bold;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        button {
+            height: 60px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        button:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button.operator {
+            background: #667eea;
+            color: white;
+            font-size: 24px;
+        }
+        
+        button.operator:hover {
+            background: #5568d3;
+        }
+        
+        button.equals {
+            background: #48bb78;
+            color: white;
+            grid-column: span 2;
+        }
+        
+        button.equals:hover {
+            background: #38a169;
+        }
+        
+        button.clear {
+            background: #f56565;
+            color: white;
+            grid-column: span 2;
+        }
+        
+        button.clear:hover {
+            background: #e53e3e;
+        }
+    </style>
+</head>
+<body>
+    <div id="calculator">
+        <input type="text" id="display" disabled>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="operator" onclick="appendOperator('/')">/</button>
+            <button class="operator" onclick="appendOperator('*')">*</button>
+            
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('-')">-</button>
+            
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+            
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button onclick="appendDecimal()">.</button>
+            
+            <button onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+            <button class="equals" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let expression = '';
+
+        function appendNumber(num) {
+            expression += num;
+            updateDisplay();
+        }
+
+        function appendOperator(op) {
+            if (expression && !isLastCharOperator()) {
+                expression += op;
+                updateDisplay();
+            }
+        }
+
+        function appendDecimal() {
+            if (expression && !expression.endsWith('.')) {
+                const lastNum = expression.split(/[+\-*/]/).pop();
+                if (!lastNum.includes('.')) {
+                    expression += '.';
+                    updateDisplay();
+                }
+            }
+        }
+
+        function isLastCharOperator() {
+            const lastChar = expression[expression.length - 1];
+            return ['+', '-', '*', '/'].includes(lastChar);
+        }
+
+        function updateDisplay() {
+            display.value = expression;
+        }
+
+        function calculate() {
+            try {
+                if (expression) {
+                    expression = String(eval(expression));
+                    updateDisplay();
+                }
+            } catch (error) {
+                display.value = 'Error';
+                expression = '';
+            }
+        }
+
+        function clearDisplay() {
+            expression = '';
+            display.value = '';
+        }
+    </script>
+</body>
+</html>
